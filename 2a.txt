@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Food Delivery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .overlay {
+      background: rgba(255,255,255,0.9);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    header {
+      background:#ff5722;
+      color:white;
+      padding:15px;
+      text-align:center;
+      border-radius: 8px;
+    }
+    .menu {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:15px;
+      margin-top:20px;
+    }
+    .item {
+      background:white;
+      padding:10px;
+      border-radius:6px;
+      box-shadow:0 0 5px rgba(0,0,0,0.2);
+      text-align:center;
+    }
+    .item img {
+      width: 180px;
+      height: 120px;
+      border-radius:6px;
+      object-fit:cover;
+    }
+    button {
+      background:#ff5722;
+      color:white;
+      border:none;
+      padding:6px 12px;
+      margin-top:8px;
+      border-radius:4px;
+      cursor:pointer;
+    }
+    button:hover { background:#e64a19; }
+    .cart {
+      margin-top:25px;
+      background:white;
+      padding:15px;
+      border-radius:6px;
+      box-shadow:0 0 5px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <header>
+      <h1>🥗🍝 QuickFood Delivery</h1>
+    </header>
+
+    <h2>Menu</h2>
+    <div class="menu">
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c">
+        <h3>Salad</h3>
+        <p>$4</p>
+        <button onclick="addToCart('Salad',4)">Add to Cart</button>
+      </div>
+
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e">
+        <h3>Pasta</h3>
+        <p>$6</p>
+        <button onclick="addToCart('Pasta',6)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="cart">
+      <h2>Your Cart</h2>
+      <ul id="cartItems"></ul>
+      <p><strong>Total: $<span id="total">0</span></strong></p>
+    </div>
+  </div>
+
+  <script>
+    let total = 0;
+    function addToCart(item, price) {
+      const list = document.getElementById("cartItems");
+      const li = document.createElement("li");
+      li.textContent = item + " - $" + price;
+      list.appendChild(li);
+      total += price;
+      document.getElementById("total").textContent = total;
+    }
+  </script>
+</body>
+</html>
